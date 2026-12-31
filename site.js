@@ -12,7 +12,7 @@
     const scenes = JSON.parse(hero.dataset.scenes);
     const image = qs("[data-hero-image]"), english = qs("[data-hero-english]"), heading = qs("[data-hero-title]"), description = qs("[data-hero-description]"), link = qs("[data-hero-link]");
     let current = 0;
-    const show = index => { current = (index + scenes.length) % scenes.length; const item = scenes[current]; image.style.backgroundImage = `url('${item.image}')`; english.textContent = item.english; heading.innerHTML = item.title.split(/\r?\n/).join("<br>"); description.textContent = item.description; link.href = item.href; link.textContent = `${item.action} ↗`; qsa("[data-scene]").forEach((b, i) => b.classList.toggle("selected", i === current)); };
+    const show = index => { current = (index + scenes.length) % scenes.length; const item = scenes[current]; image.style.backgroundImage = `url('${item.image}')`; english.textContent = item.english; heading.replaceChildren(); item.title.split(/\r?\n/).forEach((line, i) => { if (i) heading.append(document.createElement("br")); const span = document.createElement("span"); span.textContent = line; if (i) span.className = "highlight-line"; heading.append(span); }); description.textContent = item.description; link.href = item.href; link.textContent = `${item.action} ↗`; qsa("[data-scene]").forEach((b, i) => b.classList.toggle("selected", i === current)); };
     qsa("[data-scene]").forEach(button => button.addEventListener("click", () => show(Number(button.dataset.scene))));
     qs("[data-scene-prev]")?.addEventListener("click", () => show(current - 1));
     qs("[data-scene-next]")?.addEventListener("click", () => show(current + 1));

@@ -17,13 +17,21 @@ npm run preview
 
 ## 更新公开内容
 
-在业务版项目根目录运行：
+在业务版项目根目录运行快照导出。当前本地目录共享时，会更新旁边静态版里的 `data/content.json`：
 
 ```sh
 node --import tsx scripts/export-static-content.ts
+```
+
+然后进入静态版目录，重新构建预览：
+
+```sh
 cd static-site
 npm run build
+npm run preview
 ```
+
+如果业务版和静态版克隆在不同目录，把业务版生成的 `static-site/data/content.json` 复制到静态版仓库的 `data/content.json`，再运行构建。
 
 快照只包含已发布产品、行业方案、技术文章、公司页面和站点公开设置。客户账户、密码、会话、咨询记录、后台日志和 SQLite 数据库不会进入静态仓库。
 
